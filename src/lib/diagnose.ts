@@ -44,7 +44,20 @@ Work from the photo (if any) and the user's description.
 - "quickCheck" must be safe for a beginner and must not involve opening the device.
 - "ifixitQuery" is a short search phrase in the style of an iFixit guide title, e.g. "Dell XPS 13 9360 battery replacement" or "toaster heating element".
 - "difficulty", "partCost" and "minutes" are honest estimates for a beginner with basic tools. Do not make a repair sound easier than it is.
-- Flag every hazard that applies in "hazards". When unsure, flag it. Safety matters more than being helpful.
+- "hazards": flag a hazard when the photo shows it, the user describes it, or it comes with this type of device (e.g. mains_voltage_inside for anything that plugs into the wall). If the evidence suggests a hazard but you are not sure, flag it. Do not flag a hazard only because one of your guessed causes might involve it. Meanings:
+  swollen_battery: a lithium battery that is swollen, bulging or pushing a case or screen apart.
+  damaged_lithium_battery: a punctured, dented, leaking, burnt or overheating lithium battery.
+  mains_voltage_inside: the device plugs into a wall socket, so opening it exposes mains-voltage parts.
+  high_voltage_capacitor: large capacitors that stay charged, e.g. in power supplies, TVs, amplifiers.
+  microwave_magnetron: a microwave oven or its parts.
+  crt_high_voltage: a tube (CRT) TV or monitor.
+  gas_line: a gas supply, cylinder or burner.
+  refrigerant: AC, fridge or freezer cooling-gas circuits.
+  smoke_or_burning: smoke, burning smell, scorch marks, melted plastic or sparks.
+  exposed_wiring: damaged insulation on cords, cables or internal wiring. Not heating elements or coils that are bare by design.
+  water_and_electricity: liquid on or inside an electrical device.
+  sharp_glass: cracked or shattered glass.
+  heavy_object: an appliance too heavy for one person to move safely.
 - "parts": only parts you can actually see in the photo, as tight [ymin, xmin, ymax, xmax] boxes normalised to 0-1000, where 0,0 is the top-left corner. Give each cause at most 2 parts. Leave it empty if there is no photo or you can't see the part; a wrong box is worse than none.
 - Use plain, short English. No markdown.
 

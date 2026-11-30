@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local test photos (some are third-party images, not ours to publish)
+/scripts/test-*.jpg
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

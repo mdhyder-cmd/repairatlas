@@ -55,7 +55,9 @@ export async function POST(request: Request) {
     if (errorStatus(err) === 429) {
       return fail(429, "The AI is busy right now (free limit reached). Try again in a minute.");
     }
-    console.error("diagnose failed:", err instanceof Error ? err.name : "unknown error", errorStatus(err) ?? "");
+    // The API's own message helps debugging and never contains the key. Keep it short.
+    const detail = err instanceof Error ? err.message.slice(0, 500) : "unknown error";
+    console.error("diagnose failed:", errorStatus(err) ?? "", detail);
     return fail(502, "The AI couldn't be reached. Check your connection and try again.");
   }
 }

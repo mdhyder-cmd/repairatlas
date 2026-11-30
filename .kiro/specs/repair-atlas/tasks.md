@@ -11,7 +11,7 @@
 - [x] 3. AI diagnosis
   - Schemas, prompt, Gemini client with fallback, parsing and clean-up with tests, `POST /api/diagnose`, rate limiter
   - _Requirements: 2.1–2.6_
-  - Note: verified with fake AI replies; first real Gemini call still to do once `GEMINI_API_KEY` is set.
+  - Verified with real Gemini: about 4 s per photo diagnosis on `gemini-3.5-flash-lite`. Fixed the v1 `user_input` step format, switched the default model away from the overloaded `gemini-4-hydrogen`, and turned off SDK retries.
 
 - [x] 4. Danger check
   - Rule table in `lib/safety.ts` with one test per rule; STOP and CAUTION panels in the UI

@@ -18,7 +18,7 @@ RepairAtlas helps people diagnose and fix broken electronics and household appli
 1. WHEN the user submits THEN the system SHALL send the photo and description to Gemini in one request and return the device name, category, a one-line summary, 2–4 likely causes with likelihoods, 2–3 yes/no questions, hazard flags and part locations.
 2. The system SHALL validate the AI reply against a schema, clamp numbers into range, and drop references to unknown causes.
 3. IF the AI reply is invalid or the AI service fails THEN the system SHALL show a clear error and let the user retry.
-4. IF the primary model is rate-limited or unavailable THEN the system SHALL retry once with the fallback model.
+4. IF the primary model is rate-limited, overloaded or takes longer than 25 seconds THEN the system SHALL retry once with the fallback model, and the whole request SHALL finish within 60 seconds.
 5. The Gemini API key SHALL stay on the server and never appear in responses or logs.
 6. The diagnose endpoint SHALL limit each IP address to 8 requests per 5 minutes.
 
