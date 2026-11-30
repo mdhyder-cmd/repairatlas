@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: oklch(0.165 0.018 158);
+  --color-ground-deep: oklch(0.13 0.016 158);
+  --color-panel: oklch(0.215 0.016 160);
+  --color-panel-raised: oklch(0.255 0.017 160);
+  --color-seam: oklch(0.34 0.02 160);
+  --color-bone: oklch(0.93 0.022 95);
+  --color-bone-dim: oklch(0.78 0.025 125);
+  --color-bone-faint: oklch(0.62 0.022 140);
+  --color-volt: oklch(0.88 0.21 138);
+  --color-volt-deep: oklch(0.66 0.17 142);
+  --color-volt-ink: oklch(0.2 0.05 145);
+  --color-manila: oklch(0.86 0.06 84);
+  --color-manila-ink: oklch(0.29 0.035 60);
+  --color-hazard: oklch(0.53 0.2 28);
+  --color-hazard-ink: oklch(0.98 0.012 28);
+  --color-amber: oklch(0.82 0.15 78);
+  --color-amber-ink: oklch(0.27 0.06 70);
+
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-typed: var(--font-courier), "Courier New", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ground);
+    scrollbar-color: var(--color-seam) var(--color-ground-deep);
+  }
+
+  body {
+    background:
+      radial-gradient(60rem 36rem at 30% -8rem, oklch(0.3 0.05 150 / 0.55), transparent 70%),
+      var(--color-ground);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    caret-color: var(--color-volt);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: oklch(0.88 0.21 138 / 0.35);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ground-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-seam);
+    border-radius: 10px;
+    border: 2px solid var(--color-ground-deep);
+  }
+}
+
+@layer components {
+  /* Engraved nameplate lettering used for station headings. */
+  .nameplate {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  /* The zinc slab the patient lies on. */
+  .slab {
+    background:
+      radial-gradient(120% 80% at 50% 0%, oklch(0.3 0.02 160), transparent 70%),
+      var(--color-panel);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.06),
+      inset 0 -12px 30px oklch(0 0 0 / 0.35),
+      0 18px 40px -18px oklch(0 0 0 / 0.7);
+  }
+}
+
+/* Galvanic scan arc: the one authored motion moment. */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+@keyframes tag-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) rotate(-9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-2.5deg);
+  }
+}
+
+.scan-arc {
+  animation: scan-sweep 1.9s var(--ease-out-expo) infinite;
+}
+
+.tag-drop {
+  animation: tag-drop 700ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-arc {
+    animation: none;
+    transform: translateY(450%);
+  }
+  .tag-drop {
+    animation: none;
+    transform: rotate(-2.5deg);
+  }
+}

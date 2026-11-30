@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard the danger check",
+      "trigger": "PostFileSave",
+      "description": "Makes the agent re-check that edits to the safety rules never weaken a STOP rule and always come with tests.",
+      "matcher": "src[\\\\/]lib[\\\\/]safety(\\.test)?\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "The danger check (src/lib/safety.ts or its tests) was just changed. Before continuing: 1) compare the change against .kiro/steering/safety.md and confirm no STOP rule was removed, narrowed or downgraded; 2) confirm every new or changed rule has a test in src/lib/safety.test.ts, including a false-positive test if it matches on words; 3) run `npx vitest run src/lib/safety.test.ts` and report the result. If a rule was weakened, revert that part and explain why."
+      }
+    }
+  ]
+}

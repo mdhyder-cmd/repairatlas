@@ -1,0 +1,36 @@
+# Implementation tasks
+
+- [x] 1. Project setup
+  - Next.js 16 + TypeScript + Tailwind 4, Vitest, lab theme tokens, Kiro steering, spec and hooks
+  - _Requirements: all_
+
+- [x] 2. Photo intake
+  - `lib/image.ts` checks and sizing maths with tests; `lib/image-browser.ts` resizing; photo slab UI with camera capture
+  - _Requirements: 1.1–1.5_
+
+- [x] 3. AI diagnosis
+  - Schemas, prompt, Gemini client with fallback, parsing and clean-up with tests, `POST /api/diagnose`, rate limiter
+  - _Requirements: 2.1–2.6_
+  - Note: verified with fake AI replies; first real Gemini call still to do once `GEMINI_API_KEY` is set.
+
+- [x] 4. Danger check
+  - Rule table in `lib/safety.ts` with one test per rule; STOP and CAUTION panels in the UI
+  - _Requirements: 3.1–3.6_
+
+- [x] 5. Doctor questions
+  - `lib/ranking.ts` with tests; question cards and live cause list
+  - _Requirements: 4.1–4.4_
+
+- [x] 6. iFixit guides
+  - `lib/ifixit.ts` with tests, cached routes, guide list and step checklist with credits
+  - _Requirements: 5.1–5.7_
+
+- [ ] 7. Point at the part (Day 2)
+  - _Requirements: 6.1_
+
+- [ ] 8. Fix-or-recycle verdict and revival counter (Day 2)
+  - _Requirements: 7.1_
+
+- [ ] 9. Demo samples with saved results, polish, design review (Day 3)
+
+- [ ] 10. Deploy to Vercel, README, Kiro write-up, video script (Day 3–4)
