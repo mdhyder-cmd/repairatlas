@@ -51,8 +51,20 @@ RepairAtlas helps people diagnose and fix broken electronics and household appli
 6. IF iFixit has no matching guide or is unreachable THEN the system SHALL say so and still show the AI quick check.
 7. The system SHALL cache iFixit responses on the server.
 
-## Requirement 6 (Day 2): Point at the part
-1. WHEN the AI returns part locations THEN the system SHALL draw labelled boxes on the user's photo for the selected cause.
+## Requirement 6: Point at the part
+**User story:** As a beginner, I want the app to show me where the suspect part is on my own photo, so that I know what to look at.
 
-## Requirement 7 (Day 2): Fix-or-recycle verdict
-1. The system SHALL show whether a repair is worth it, using guide difficulty, time and the AI's rough cost estimate, and SHALL show safe recycling advice when it is not.
+1. WHEN the AI returns part locations THEN the system SHALL draw labelled boxes on the user's photo for one cause at a time: the cause the user chose to show, else the cause being repaired, else the most likely cause that has boxes.
+2. Each cause SHALL have at most 2 boxes, and boxes SHALL be clamped to the photo.
+3. Causes with boxes SHALL offer a "Show on photo" control.
+4. The boxes SHALL stay aligned with the photo when the layout changes size.
+5. WHEN the danger level is STOP THEN the system SHALL NOT draw boxes.
+
+## Requirement 7: Fix-or-recycle verdict and revival counter
+**User story:** As a user, I want to know whether a repair is worth my time and money, so that I don't waste either.
+
+1. The AI SHALL estimate, per cause, the difficulty (iFixit's five-step scale), the part cost compared with a new device (none, small, medium, large) and the minutes needed.
+2. The system SHALL compute the verdict with fixed rules: large part cost means "Probably not worth fixing"; very difficult, or difficult with a medium-cost part, means "Get a repair shop quote"; difficult with a cheap part, or moderate with a medium-cost part, means "Worth a try"; everything else means "Worth fixing".
+3. WHEN an iFixit guide is open THEN its difficulty and time SHALL replace the AI estimates, and each value SHALL say whether it came from iFixit or the AI.
+4. WHEN the verdict is "Probably not worth fixing" THEN the system SHALL show safe recycling advice and links to find a repair shop or e-waste recycling.
+5. WHEN the user reports that the device works again THEN the system SHALL show an "It's alive!" message and add one to a counter stored only in that browser.

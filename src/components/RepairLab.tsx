@@ -40,9 +40,11 @@ export function RepairLab() {
   const [phase, setPhase] = useState<Phase>({ kind: "intake" });
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [selectedCauseId, setSelectedCauseId] = useState<string | null>(null);
+  const [pointedCauseId, setPointedCauseId] = useState<string | null>(null);
   const [scanLine, setScanLine] = useState(0);
   const repairRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const slabRef = useRef<HTMLDivElement>(null);
 
   const scanning = phase.kind === "scanning";
   const result = phase.kind === "result" ? phase.result : null;
@@ -62,6 +64,15 @@ export function RepairLab() {
     [result, answers],
   );
   const selectedCause = ranked.find((c) => c.id === selectedCauseId) ?? null;
+
+  // Point at the part: the cause the user asked to see, else the one they're repairing, else the top cause.
+  const parts = useMemo(() => (result ? result.diagnosis.parts : []), [result]);
+  const markedIds = useMemo(() => new Set(parts.map((p) => p.causeId)), [parts]);
+  const pointedId = pointedCauseId ?? selectedCauseId ?? ranked.find((c) => markedIds.has(c.id))?.id ?? null;
+  const markers =
+    result && repairAllowed(result.safety)
+      ? parts.filter((p) => p.causeId === pointedId).map(({ label, box }) => ({ label, box }))
+      : [];
 
   async function handleFile(file: File) {
     setPhotoError(null);
@@ -89,6 +100,7 @@ export function RepairLab() {
     setFormError(null);
     setAnswers({});
     setSelectedCauseId(null);
+    setPointedCauseId(null);
     setScanLine(0);
     setPhase({ kind: "scanning" });
 
@@ -126,12 +138,22 @@ export function RepairLab() {
     setFormError(null);
     setAnswers({});
     setSelectedCauseId(null);
+    setPointedCauseId(null);
     setPhase({ kind: "intake" });
   }
 
   function selectCause(cause: RankedCause) {
     setSelectedCauseId(cause.id);
+    setPointedCauseId(null);
     requestAnimationFrame(() => repairRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
+  function showOnPhoto(cause: RankedCause) {
+    setPointedCauseId(cause.id);
+    // On phones the photo is far above the list.
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      requestAnimationFrame(() => slabRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
   }
 
   const locked = scanning || result !== null;
@@ -139,7 +161,8 @@ export function RepairLab() {
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div
-        className={`lg:sticky lg:top-6 lg:col-span-5 lg:self-start ${
+        ref={slabRef}
+        className={`scroll-mt-4 lg:sticky lg:top-6 lg:col-span-5 lg:self-start ${
           result && !photo ? "" : "lg:h-[min(48rem,calc(100dvh-3rem))]"
         }`}
       >
@@ -152,6 +175,7 @@ export function RepairLab() {
             locked={locked || preparing}
             onFile={handleFile}
             onClear={() => setPhoto(null)}
+            markers={markers}
           >
             {result && <SpecimenTag diagnosis={result.diagnosis} />}
           </Slab>
@@ -271,7 +295,14 @@ export function RepairLab() {
                 )}
 
                 <Station title="Likely causes">
-                  <CauseList causes={ranked} selectedId={selectedCauseId} onSelect={selectCause} />
+                  <CauseList
+                    causes={ranked}
+                    selectedId={selectedCauseId}
+                    markedIds={photo ? markedIds : new Set<string>()}
+                    highlightId={pointedId}
+                    onSelect={selectCause}
+                    onShowOnPhoto={showOnPhoto}
+                  />
                 </Station>
 
                 <div ref={repairRef} className="scroll-mt-6">
@@ -280,7 +311,7 @@ export function RepairLab() {
                       <p className="mb-4 text-bone-dim">
                         Guides for <span className="font-bold text-bone">{selectedCause.title}</span>
                       </p>
-                      <GuidePanel key={selectedCause.ifixitQuery} query={selectedCause.ifixitQuery} fallbackTip={selectedCause.quickCheck} />
+                      <GuidePanel key={selectedCause.id} cause={selectedCause} device={result.diagnosis.device.name} />
                     </Station>
                   )}
                 </div>

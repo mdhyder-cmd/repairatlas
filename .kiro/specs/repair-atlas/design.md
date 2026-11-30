@@ -48,6 +48,12 @@ Clean-up after parsing: clamp likelihood and confidence to 0–1, keep at most 4
 ## Re-ranking
 For each answered question: "yes" multiplies `yesFavors` causes by 2.5 and `noFavors` causes by 0.4. "no" does the reverse. Then normalise to 1. A cause with likelihood 0 is floored at 0.01 so answers can still move it.
 
+## Point at the part
+The AI returns `parts` boxes in the same single call. The slab measures the photo's rendered box with a `ResizeObserver` on the image and its container, and draws boxes in percentages inside that box. Only one cause's boxes show at a time.
+
+## Fix-or-recycle verdict
+`repairVerdict(difficulty, partCost)` in `lib/verdict.ts` is a fixed rule table. The AI supplies estimates per cause; an open iFixit guide's difficulty and time replace them. The "It works again" button increments a counter in `localStorage` (`lib/revival.ts`), read through `useSyncExternalStore`.
+
 ## Error handling
 - 400 for invalid input, 413 for oversized images, 429 for rate limits, 502 when the AI reply is unusable, 503 when the key is missing.
 - The client shows the server's `error` string, which never includes stack traces or key material.

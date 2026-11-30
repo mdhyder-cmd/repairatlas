@@ -15,9 +15,9 @@ const toaster: AiDiagnosis = {
   summary: "The heating element has probably burned out.",
   hazards: ["mains_voltage_inside"],
   causes: [
-    { id: "Heating Element", title: "Broken heating element", why: "No glow.", likelihood: 6, ifixitQuery: "toaster heating element", quickCheck: "Look for a glow." },
-    { id: "lever-latch", title: "Lever latch worn", why: "Lever pops up.", likelihood: 3, ifixitQuery: "toaster lever", quickCheck: "Press the lever." },
-    { id: "lever-latch", title: "Duplicate", why: "", likelihood: 1, ifixitQuery: "", quickCheck: "" },
+    { id: "Heating Element", title: "Broken heating element", why: "No glow.", likelihood: 6, ifixitQuery: "toaster heating element", quickCheck: "Look for a glow.", difficulty: "moderate", partCost: "small", minutes: 45 },
+    { id: "lever-latch", title: "Lever latch worn", why: "Lever pops up.", likelihood: 3, ifixitQuery: "toaster lever", quickCheck: "Press the lever.", difficulty: "easy", partCost: "none", minutes: 9999 },
+    { id: "lever-latch", title: "Duplicate", why: "", likelihood: 1, ifixitQuery: "", quickCheck: "", difficulty: "easy", partCost: "none", minutes: 10 },
   ],
   questions: [
     { id: "glow", text: "Do the wires glow orange?", yesFavors: ["lever-latch"], noFavors: ["heating element", "ghost-cause"] },
@@ -59,6 +59,17 @@ describe("cleanDiagnosis", () => {
       { causeId: "heating-element", label: "Element", box: [100, 200, 900, 800] },
       { causeId: "heating-element", label: "Too big", box: [0, 0, 1000, 1000] },
     ]);
+  });
+
+  it("keeps the repair estimates and clamps minutes", () => {
+    expect(d.causes[0]).toMatchObject({ difficulty: "moderate", partCost: "small", minutes: 45 });
+    expect(d.causes[1].minutes).toBe(600);
+  });
+
+  it("keeps at most 2 boxes per cause", () => {
+    const box = [100, 100, 300, 300];
+    const many = Array.from({ length: 5 }, (_, i) => ({ causeId: "lever-latch", label: `Part ${i}`, box }));
+    expect(cleanDiagnosis({ ...toaster, parts: many }).parts).toHaveLength(2);
   });
 
   it("rejects a reply with no causes", () => {

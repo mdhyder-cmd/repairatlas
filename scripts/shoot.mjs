@@ -15,15 +15,19 @@ const toaster = {
     summary: "The heating element has probably broken, so the slots stay cold.",
     hazards: ["mains_voltage_inside"],
     causes: [
-      { id: "heating-element", title: "Broken heating element", why: "The lever stays down but nothing glows, which points at a snapped element wire.", likelihood: 0.55, ifixitQuery: "toaster heating element", quickCheck: "Look into the slots with a torch and check for a visibly broken wire." },
-      { id: "thermal-fuse", title: "Blown thermal fuse", why: "A fuse cuts all heat at once if the toaster overheated before.", likelihood: 0.3, ifixitQuery: "toaster thermal fuse", quickCheck: "Try a different wall socket to rule out the outlet." },
-      { id: "lever-switch", title: "Worn lever switch", why: "If the contacts under the lever are dirty, power never reaches the element.", likelihood: 0.15, ifixitQuery: "toaster lever switch", quickCheck: "Listen for a click when you press the lever down." },
+      { id: "heating-element", title: "Broken heating element", why: "The lever stays down but nothing glows, which points at a snapped element wire.", likelihood: 0.55, ifixitQuery: "toaster heating element", quickCheck: "Look into the slots with a torch and check for a visibly broken wire.", difficulty: "moderate", partCost: "small", minutes: 45 },
+      { id: "thermal-fuse", title: "Blown thermal fuse", why: "A fuse cuts all heat at once if the toaster overheated before.", likelihood: 0.3, ifixitQuery: "toaster thermal fuse", quickCheck: "Try a different wall socket to rule out the outlet.", difficulty: "difficult", partCost: "small", minutes: 60 },
+      { id: "lever-switch", title: "Worn lever switch", why: "If the contacts under the lever are dirty, power never reaches the element.", likelihood: 0.15, ifixitQuery: "toaster lever switch", quickCheck: "Listen for a click when you press the lever down.", difficulty: "moderate", partCost: "large", minutes: 40 },
     ],
     questions: [
       { id: "glow-1", text: "Do any of the wires inside glow orange at all?", yesFavors: ["heating-element"], noFavors: ["thermal-fuse", "lever-switch"] },
       { id: "click-2", text: "Does the lever stay down when you press it?", yesFavors: ["heating-element", "thermal-fuse"], noFavors: ["lever-switch"] },
     ],
-    parts: [],
+    parts: [
+      { causeId: "heating-element", label: "Heating element", box: [150, 120, 520, 480] },
+      { causeId: "heating-element", label: "Element clip", box: [600, 520, 760, 700] },
+      { causeId: "lever-switch", label: "Lever switch", box: [30, 760, 200, 960] },
+    ],
   },
   safety: {
     level: "caution",
@@ -109,7 +113,20 @@ for (const [label, vp] of [["desktop", desktop], ["mobile", mobile]]) {
     await guide.click();
     await page.getByText(/steps done/).waitFor({ timeout: 15000 });
     await page.locator('input[type="checkbox"]').first().check();
+    await page.getByRole("button", { name: "It works again" }).click();
+    await page.getByText("It's alive!").waitFor();
     await page.waitForLoadState("networkidle");
+  });
+
+  // Photo + markers on the lever switch, whose part costs too much: the recycle verdict.
+  await run(`${label}-recycle`, vp, toaster, async (page) => {
+    await page.locator('input[type="file"]').nth(1).setInputFiles("scripts/sample-photo.jpg");
+    await page.getByText("Change photo").waitFor();
+    await page.getByRole("button", { name: "Toaster clicks down but never heats" }).click();
+    await page.getByRole("button", { name: "Diagnose" }).click();
+    await page.getByRole("button", { name: "Find repair guides" }).nth(2).click();
+    await page.getByText("Probably not worth fixing").waitFor();
+    await page.waitForTimeout(800);
   });
 
   await run(`${label}-stop`, vp, swollen, async (page) => {

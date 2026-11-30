@@ -1,8 +1,14 @@
 "use client";
 
 import { Camera, ImageUp, RotateCcw } from "lucide-react";
-import { useRef, useState, type DragEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import type { ReactNode } from "react";
+
+export type Marker = {
+  label: string;
+  /** [ymin, xmin, ymax, xmax], 0–1000. */
+  box: [number, number, number, number];
+};
 
 type Props = {
   previewUrl: string | null;
@@ -10,15 +16,34 @@ type Props = {
   locked: boolean;
   onFile: (file: File) => void;
   onClear: () => void;
+  /** Parts to point at on the photo. */
+  markers?: Marker[];
   /** Drawn on top of the photo, e.g. the specimen tag. */
   children?: ReactNode;
 };
 
+type Rect = { left: number; top: number; width: number; height: number };
+
 /** The zinc slab the broken device is laid on. Handles camera, upload and drag-and-drop. */
-export function Slab({ previewUrl, scanning, locked, onFile, onClear, children }: Props) {
+export function Slab({ previewUrl, scanning, locked, onFile, onClear, markers = [], children }: Props) {
   const cameraRef = useRef<HTMLInputElement>(null);
   const libraryRef = useRef<HTMLInputElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [imgRect, setImgRect] = useState<Rect | null>(null);
+
+  // Markers sit over the image's rendered box. The image can move without resizing
+  // (e.g. when the specimen tag adds padding below it), so watch its container too.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+    const measure = () =>
+      setImgRect({ left: img.offsetLeft, top: img.offsetTop, width: img.offsetWidth, height: img.offsetHeight });
+    const observer = new ResizeObserver(measure);
+    observer.observe(img);
+    if (img.parentElement) observer.observe(img.parentElement);
+    return () => observer.disconnect();
+  }, [previewUrl]);
 
   const pick = (input: HTMLInputElement | null) => {
     const file = input?.files?.[0];
@@ -73,10 +98,43 @@ export function Slab({ previewUrl, scanning, locked, onFile, onClear, children }
           {/* A blob: URL from the user's own photo, so next/image adds nothing here. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            ref={imgRef}
             src={previewUrl}
-            alt="Your photo of the broken device"
+            alt={
+              markers.length > 0
+                ? `Your photo of the broken device, marked: ${markers.map((m) => m.label).join(", ")}`
+                : "Your photo of the broken device"
+            }
             className="max-h-[60vh] max-w-full rounded-[10px] object-contain shadow-[0_14px_30px_-12px_oklch(0_0_0/0.8)] lg:max-h-full"
           />
+          {imgRect && markers.length > 0 && !scanning && (
+            <div aria-hidden="true" className="pointer-events-none absolute" style={imgRect}>
+              {markers.map((m, i) => {
+                const [y1, x1, y2, x2] = m.box;
+                return (
+                  <div
+                    key={`${m.label}-${i}`}
+                    className="marker-in absolute rounded-[6px] border-2 border-volt shadow-[0_0_0_1px_oklch(0.13_0.016_158/0.8),inset_0_0_0_1px_oklch(0.13_0.016_158/0.8)]"
+                    style={{
+                      top: `${y1 / 10}%`,
+                      left: `${x1 / 10}%`,
+                      height: `${(y2 - y1) / 10}%`,
+                      width: `${(x2 - x1) / 10}%`,
+                      animationDelay: `${i * 120}ms`,
+                    }}
+                  >
+                    <span
+                      className={`absolute whitespace-nowrap rounded-[4px] bg-volt px-1.5 py-0.5 text-xs font-bold text-volt-ink ${
+                        y1 < 80 ? "top-full mt-1" : "bottom-full mb-1"
+                      } ${x1 > 600 ? "-right-0.5" : "-left-0.5"}`}
+                    >
+                      {m.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {scanning && (
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <div className="scan-arc absolute inset-x-0 top-0 h-[10%]">

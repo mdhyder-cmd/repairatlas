@@ -25,11 +25,14 @@
   - `lib/ifixit.ts` with tests, cached routes, guide list and step checklist with credits
   - _Requirements: 5.1–5.7_
 
-- [ ] 7. Point at the part (Day 2)
-  - _Requirements: 6.1_
+- [x] 7. Point at the part
+  - Box clean-up (max 2 per cause) with tests; marker overlay on the slab; "Show on photo" per cause
+  - _Requirements: 6.1–6.5_
+  - Note: verified with fake boxes; real Gemini box accuracy still to check once `GEMINI_API_KEY` is set. Cut the feature if boxes are often wrong.
 
-- [ ] 8. Fix-or-recycle verdict and revival counter (Day 2)
-  - _Requirements: 7.1_
+- [x] 8. Fix-or-recycle verdict and revival counter
+  - `lib/verdict.ts` and `lib/revival.ts` with tests; verdict panel in the repair station; "It works again" and the header counter
+  - _Requirements: 7.1–7.5_
 
 - [ ] 9. Demo samples with saved results, polish, design review (Day 3)
 

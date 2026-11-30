@@ -124,6 +124,22 @@
   animation: tag-drop 700ms var(--ease-out-expo) both;
 }
 
+/* Part markers close in on their target, like a scope focusing. */
+@keyframes marker-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.marker-in {
+  animation: marker-in 520ms var(--ease-out-expo) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scan-arc {
     animation: none;
@@ -132,5 +148,8 @@
   .tag-drop {
     animation: none;
     transform: rotate(-2.5deg);
+  }
+  .marker-in {
+    animation: none;
   }
 }

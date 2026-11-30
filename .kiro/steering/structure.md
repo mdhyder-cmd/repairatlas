@@ -16,6 +16,8 @@ src/
     image-browser.ts         Browser-only photo resizing (canvas)
     safety.ts                Hard-coded danger rules (the AI cannot override them)
     ranking.ts               Re-ranks causes from doctor-question answers
+    verdict.ts               Fix-or-recycle rules (deterministic, like safety.ts)
+    revival.ts               "Devices brought back to life" counter in localStorage
     diagnose.ts              Prompt, AI output parsing and clean-up
     gemini.ts                server-only Gemini client with model fallback
     ifixit.ts                iFixit fetch + normalisation (injected fetch)

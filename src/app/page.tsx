@@ -1,4 +1,5 @@
 import { RepairLab } from "@/components/RepairLab";
+import { RevivedCount } from "@/components/RevivedCount";
 import { Suture } from "@/components/Suture";
 
 export default function Home() {
@@ -11,9 +12,10 @@ export default function Home() {
           </h1>
           <p className="mt-2 text-lg text-bone-dim">Bring broken things back to life.</p>
         </div>
-        <p className="max-w-md text-bone-faint">
-          Danger check first. Real repair guides from iFixit. Free and open source.
-        </p>
+        <div className="max-w-md space-y-1">
+          <RevivedCount />
+          <p className="text-bone-faint">Danger check first. Real repair guides from iFixit. Free and open source.</p>
+        </div>
       </header>
       <Suture className="mb-6" />
       <RepairLab />

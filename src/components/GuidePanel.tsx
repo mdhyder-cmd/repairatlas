@@ -1,10 +1,14 @@
 "use client";
 
-import { ArrowLeft, Clock, ExternalLink, Gauge, Info, LoaderCircle, TriangleAlert, Wrench } from "lucide-react";
+import { ArrowLeft, ExternalLink, HeartPulse, Info, LoaderCircle, TriangleAlert, Wrench } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Guide, GuideSummary, LineKind } from "@/lib/ifixit";
 import { IFIXIT_LICENSE, IFIXIT_LICENSE_URL } from "@/lib/ifixit-meta";
+import type { RankedCause } from "@/lib/ranking";
+import { parseIFixitDifficulty } from "@/lib/verdict";
+import { markRevived, useRevivedCount } from "./useRevived";
+import { VerdictPanel } from "./VerdictPanel";
 
 type Load<T> = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: T };
 
@@ -35,38 +39,40 @@ function useLoad<T>(url: string | null, pick: (body: never) => T): Load<T> | nul
   return result?.url === url ? result.load : { state: "loading" };
 }
 
-export function GuidePanel({ query, fallbackTip }: { query: string; fallbackTip: string }) {
+const aiTip = (
+  <span className="mr-2 rounded-full bg-panel-raised px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-bone-dim">
+    AI tip
+  </span>
+);
+
+export function GuidePanel({ cause, device }: { cause: RankedCause; device: string }) {
+  const query = cause.ifixitQuery;
   const [openId, setOpenId] = useState<number | null>(null);
   const list = useLoad(`/api/guides?q=${encodeURIComponent(query)}`, (b: { guides: GuideSummary[] }) => b.guides);
 
   if (openId !== null) {
-    return <GuideChecklist id={openId} onBack={() => setOpenId(null)} />;
+    return <GuideChecklist id={openId} cause={cause} device={device} onBack={() => setOpenId(null)} />;
   }
 
+  let body;
   if (!list || list.state === "loading") {
-    return (
+    body = (
       <p className="flex items-center gap-2 text-bone-dim" role="status">
         <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
         Searching iFixit for &ldquo;{query}&rdquo;…
       </p>
     );
-  }
-
-  if (list.state === "error" || list.data.length === 0) {
-    return (
+  } else if (list.state === "error" || list.data.length === 0) {
+    body = (
       <div className="space-y-3">
         <p className="text-bone-dim">
-          {list.state === "error"
-            ? list.message
-            : `iFixit has no guide for “${query}” yet.`}{" "}
-          Try the quick check below, or search iFixit yourself.
+          {list.state === "error" ? list.message : `iFixit has no guide for “${query}” yet.`} Try the quick check
+          below, or search iFixit yourself.
         </p>
-        {fallbackTip && (
+        {cause.quickCheck && (
           <p>
-            <span className="mr-2 rounded-full bg-panel-raised px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-bone-dim">
-              AI tip
-            </span>
-            {fallbackTip}
+            {aiTip}
+            {cause.quickCheck}
           </p>
         )}
         <a
@@ -79,43 +85,53 @@ export function GuidePanel({ query, fallbackTip }: { query: string; fallbackTip:
         </a>
       </div>
     );
+  } else {
+    body = (
+      <div>
+        <h3 className="mb-3 font-bold">Pick a repair guide</h3>
+        <ul className="space-y-3">
+          {list.data.map((g) => (
+            <li key={g.id}>
+              <button
+                type="button"
+                onClick={() => setOpenId(g.id)}
+                className="flex w-full items-center gap-4 rounded-[12px] bg-panel-raised p-3 text-left transition-colors hover:bg-seam"
+              >
+                {g.image ? (
+                  <Image
+                    src={g.image}
+                    alt=""
+                    width={96}
+                    height={72}
+                    unoptimized
+                    className="h-[72px] w-24 shrink-0 rounded-[8px] object-cover"
+                  />
+                ) : (
+                  <span className="grid h-[72px] w-24 shrink-0 place-items-center rounded-[8px] bg-ground-deep">
+                    <Wrench className="size-6 text-bone-faint" aria-hidden="true" />
+                  </span>
+                )}
+                <span className="min-w-0">
+                  <span className="block font-bold leading-snug">{g.title}</span>
+                  <span className="mt-1 flex flex-wrap gap-x-3 text-sm text-bone-dim">
+                    {g.difficulty && <span>{g.difficulty}</span>}
+                    {g.time && <span>{g.time}</span>}
+                    {g.device && <span>{g.device}</span>}
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
   }
 
   return (
-    <ul className="space-y-3">
-      {list.data.map((g) => (
-        <li key={g.id}>
-          <button
-            type="button"
-            onClick={() => setOpenId(g.id)}
-            className="flex w-full items-center gap-4 rounded-[12px] bg-panel-raised p-3 text-left transition-colors hover:bg-seam"
-          >
-            {g.image ? (
-              <Image
-                src={g.image}
-                alt=""
-                width={96}
-                height={72}
-                unoptimized
-                className="h-[72px] w-24 shrink-0 rounded-[8px] object-cover"
-              />
-            ) : (
-              <span className="grid h-[72px] w-24 shrink-0 place-items-center rounded-[8px] bg-ground-deep">
-                <Wrench className="size-6 text-bone-faint" aria-hidden="true" />
-              </span>
-            )}
-            <span className="min-w-0">
-              <span className="block font-bold leading-snug">{g.title}</span>
-              <span className="mt-1 flex flex-wrap gap-x-3 text-sm text-bone-dim">
-                {g.difficulty && <span>{g.difficulty}</span>}
-                {g.time && <span>{g.time}</span>}
-                {g.device && <span>{g.device}</span>}
-              </span>
-            </span>
-          </button>
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-6">
+      <VerdictPanel cause={cause} device={device} guide={null} />
+      {body}
+    </div>
   );
 }
 
@@ -127,12 +143,22 @@ const LINE_STYLE: Record<LineKind, string> = {
   reminder: "text-bone-dim",
 };
 
-function GuideChecklist({ id, onBack }: { id: number; onBack: () => void }) {
+function GuideChecklist({
+  id,
+  cause,
+  device,
+  onBack,
+}: {
+  id: number;
+  cause: RankedCause;
+  device: string;
+  onBack: () => void;
+}) {
   const load = useLoad(`/api/guides/${id}`, (b: { guide: Guide }) => b.guide);
   const [done, setDone] = useState<Set<number>>(new Set());
 
   const back = (
-    <button type="button" onClick={onBack} className="inline-flex items-center gap-1 font-bold text-bone-dim hover:text-bone">
+    <button type="button" onClick={onBack} className="inline-flex min-h-11 items-center gap-1 font-bold text-bone-dim hover:text-bone">
       <ArrowLeft className="size-4" aria-hidden="true" />
       All guides
     </button>
@@ -183,21 +209,6 @@ function GuideChecklist({ id, onBack }: { id: number; onBack: () => void }) {
             Open the original <ExternalLink className="size-3.5" aria-hidden="true" />
           </a>
         </p>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          {guide.difficulty && (
-            <span className="inline-flex items-center gap-1.5">
-              <Gauge className="size-4 text-bone-faint" aria-hidden="true" /> {guide.difficulty}
-            </span>
-          )}
-          {guide.time && (
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-4 text-bone-faint" aria-hidden="true" /> {guide.time}
-            </span>
-          )}
-          <span className="tabular-nums" role="status">
-            {done.size} of {guide.steps.length} steps done
-          </span>
-        </div>
         {guide.tools.length > 0 && (
           <p className="mt-3 text-sm">
             <span className="font-bold">Tools: </span>
@@ -205,6 +216,16 @@ function GuideChecklist({ id, onBack }: { id: number; onBack: () => void }) {
           </p>
         )}
       </header>
+
+      <VerdictPanel
+        cause={cause}
+        device={device}
+        guide={{ difficulty: parseIFixitDifficulty(guide.difficulty), time: guide.time }}
+      />
+
+      <p className="font-bold tabular-nums" role="status">
+        {done.size} of {guide.steps.length} steps done
+      </p>
 
       <ol className="space-y-4">
         {guide.steps.map((step, i) => {
@@ -254,7 +275,7 @@ function GuideChecklist({ id, onBack }: { id: number; onBack: () => void }) {
                       width={592}
                       height={444}
                       unoptimized
-                      className="h-auto w-full rounded-[8px]"
+                      className="h-auto w-full rounded-[8px] bg-ground-deep"
                     />
                   ))}
                 </div>
@@ -263,6 +284,53 @@ function GuideChecklist({ id, onBack }: { id: number; onBack: () => void }) {
           );
         })}
       </ol>
+
+      <Revival allDone={done.size === guide.steps.length && guide.steps.length > 0} />
     </div>
+  );
+}
+
+/** The end of the procedure: the user reports the patient is alive. */
+function Revival({ allDone }: { allDone: boolean }) {
+  const [revived, setRevived] = useState(false);
+  const total = useRevivedCount();
+
+  if (revived) {
+    return (
+      <section className="rounded-[14px] bg-volt p-5 text-volt-ink sm:p-6" role="status">
+        <p className="nameplate text-5xl sm:text-6xl">It&apos;s alive!</p>
+        <p className="mt-2 text-lg font-bold">
+          {total === 1
+            ? "Your first device brought back to life on this browser."
+            : `That's ${total} devices brought back to life on this browser.`}{" "}
+          One less thing in the bin.
+        </p>
+      </section>
+    );
+  }
+
+  return (
+    <section className="rounded-[14px] bg-panel-raised p-5 sm:p-6">
+      <h3 className="nameplate text-3xl">Did it work?</h3>
+      <p className="mt-1 text-bone-dim">
+        {allDone ? "All steps done. Plug it in or power it on and test it." : "When you're done, test the device and tell the lab."}
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button
+          type="button"
+          onClick={() => {
+            markRevived();
+            setRevived(true);
+          }}
+          className={`inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-bold transition-colors ${
+            allDone ? "bg-volt text-volt-ink hover:bg-[oklch(0.92_0.2_138)]" : "border border-volt text-volt hover:bg-volt/10"
+          }`}
+        >
+          <HeartPulse className="size-5" aria-hidden="true" />
+          It works again
+        </button>
+        <p className="text-sm text-bone-dim">Still broken? Try the next likely cause, or find a repair shop.</p>
+      </div>
+    </section>
   );
 }

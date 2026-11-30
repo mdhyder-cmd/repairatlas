@@ -43,8 +43,16 @@ export const HAZARDS = [
   "heavy_object",
 ] as const;
 
+/** Same scale iFixit uses for its guides. */
+export const DIFFICULTIES = ["very_easy", "easy", "moderate", "difficult", "very_difficult"] as const;
+
+/** Price of the replacement part compared with buying a new device. */
+export const PART_COSTS = ["none", "small", "medium", "large"] as const;
+
 export type DeviceCategory = (typeof DEVICE_CATEGORIES)[number];
 export type Hazard = (typeof HAZARDS)[number];
+export type Difficulty = (typeof DIFFICULTIES)[number];
+export type PartCost = (typeof PART_COSTS)[number];
 
 /**
  * Shape we ask Gemini for. It is deliberately loose (no numeric bounds) because
@@ -67,6 +75,13 @@ export const AiDiagnosisSchema = z.object({
         likelihood: z.number().describe("0 to 1."),
         ifixitQuery: z.string().describe("2 to 5 words to search iFixit guides, e.g. 'iPhone 13 battery replacement'."),
         quickCheck: z.string().describe("One safe check a beginner can do without opening the device."),
+        difficulty: z.enum(DIFFICULTIES).describe("How hard the fix is for a beginner with basic tools."),
+        partCost: z
+          .enum(PART_COSTS)
+          .describe(
+            "Replacement part price compared with a new device: none (no part needed), small (under about 15%), medium (15 to 50%), large (over 50%).",
+          ),
+        minutes: z.number().describe("Rough minutes a beginner needs for the fix."),
       }),
     )
     .describe("2 to 4 likely causes, most likely first."),

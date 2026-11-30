@@ -9,6 +9,9 @@ const cause = (id: string, likelihood: number): Cause => ({
   likelihood,
   ifixitQuery: id,
   quickCheck: "",
+  difficulty: "easy",
+  partCost: "small",
+  minutes: 30,
 });
 
 const causes = [cause("fuse", 0.5), cause("element", 0.3), cause("switch", 0.2)];
