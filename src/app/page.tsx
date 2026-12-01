@@ -21,6 +21,7 @@ export default function Home() {
       <RepairLab />
       <footer className="mt-12 space-y-1 text-sm text-bone-faint">
         <p>AI can be wrong. If anything feels unsafe, stop and ask a professional.</p>
+        <p>Your photo and description are sent to Google&apos;s Gemini AI for the diagnosis. RepairAtlas doesn&apos;t store them.</p>
         <p>Repair guides are by their authors on iFixit, licensed CC BY-NC-SA 3.0. Built for Kiroween 2026.</p>
       </footer>
     </main>

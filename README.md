@@ -28,4 +28,4 @@ Built for **Kiroween 2026** (Frankenstein category): Gemini vision, iFixit's rep
 - **Hooks:** `.kiro/hooks/` runs the tests on every save and guards the safety rules
 
 ## Credits and licence
-Repair guides come from [iFixit](https://www.ifixit.com) and are licensed [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) by their authors. AI can be wrong: if anything feels unsafe, stop and ask a professional.
+The code is MIT licensed (see `LICENSE`). Repair guides come from [iFixit](https://www.ifixit.com) and are licensed [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) by their authors. AI can be wrong: if anything feels unsafe, stop and ask a professional.
