@@ -15,6 +15,8 @@ Built for **Kiroween 2026** (Frankenstein category): Gemini vision, iFixit's rep
 
 **Live:** https://repairatlas.vercel.app. No broken device handy? Click a sample patient.
 
+![RepairAtlas pointing at a cracked fan blade](docs/screenshots/2-diagnosis.jpg)
+
 ## Run it locally
 1. Install Node.js 22 or newer.
 2. `npm install`
