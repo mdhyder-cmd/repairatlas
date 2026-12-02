@@ -34,6 +34,11 @@
   - `lib/verdict.ts` and `lib/revival.ts` with tests; verdict panel in the repair station; "It works again" and the header counter
   - _Requirements: 7.1–7.5_
 
-- [ ] 9. Demo samples with saved results, polish, design review (Day 3)
+- [x] 9. Demo samples with saved results
+  - 4 photos (toaster, cracked screen, fan, swollen battery) captured once with real Gemini by `scripts/capture-samples.mjs`; fixtures in `src/samples/`; one-click "sample patient" cards; the danger check is recomputed live; tests check each fixture's shape and expected danger level
+  - Real-AI box check: toaster element, fan blade, phone screen and swollen battery boxes all landed on the right part
+  - _Requirements: 8.1–8.4_
+
+- [ ] 9b. Final design review and polish (Day 3)
 
 - [ ] 10. Deploy to Vercel, README, Kiro write-up, video script (Day 3–4)

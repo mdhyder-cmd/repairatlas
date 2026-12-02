@@ -18,6 +18,9 @@ src/
     ranking.ts               Re-ranks causes from doctor-question answers
     verdict.ts               Fix-or-recycle rules (deterministic, like safety.ts)
     revival.ts               "Devices brought back to life" counter in localStorage
+    samples.ts               Sample patients (saved real AI results; safety recomputed live)
+  samples/                   Sample fixtures, written by scripts/capture-samples.mjs
+public/samples/              Sample photos (AI-generated illustrations)
     diagnose.ts              Prompt, AI output parsing and clean-up
     gemini.ts                server-only Gemini client with model fallback
     ifixit.ts                iFixit fetch + normalisation (injected fetch)

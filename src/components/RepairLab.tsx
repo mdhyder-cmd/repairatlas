@@ -5,9 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { checkImageFile } from "@/lib/image";
 import { preparePhoto, type PreparedPhoto } from "@/lib/image-browser";
 import { rankCauses, type RankedCause } from "@/lib/ranking";
-import { repairAllowed } from "@/lib/safety";
+import { checkSafety, repairAllowed } from "@/lib/safety";
+import { SAMPLES, type Sample } from "@/lib/samples";
 import type { Answer, DiagnoseResponse } from "@/lib/schema";
 import { CauseList } from "./CauseList";
+import { SamplePicker } from "./SamplePicker";
 import { DangerPanel } from "./DangerPanel";
 import { DoctorQuestions } from "./DoctorQuestions";
 import { GuidePanel } from "./GuidePanel";
@@ -18,8 +20,11 @@ import { Station } from "./Station";
 type Phase =
   | { kind: "intake" }
   | { kind: "scanning" }
-  | { kind: "result"; result: DiagnoseResponse }
+  | { kind: "result"; result: DiagnoseResponse; sample?: Sample }
   | { kind: "error"; message: string };
+
+/** Long enough for the scan arc to sweep once, so a sample still feels like a diagnosis. */
+const SAMPLE_SCAN_MS = 1600;
 
 const EXAMPLES = [
   "Toaster clicks down but never heats",
@@ -128,6 +133,41 @@ export function RepairLab() {
             ? err.message
             : "Something went wrong. Try again.";
       setPhase({ kind: "error", message });
+    }
+  }
+
+  async function openSample(sample: Sample) {
+    setFormError(null);
+    setPhotoError(null);
+    setAnswers({});
+    setSelectedCauseId(null);
+    setPointedCauseId(null);
+    setDescription(sample.description);
+    setPreparing(true);
+    try {
+      const res = await fetch(sample.photo);
+      if (!res.ok) throw new Error();
+      setPhoto(await preparePhoto(await res.blob()));
+    } catch {
+      setPreparing(false);
+      setFormError("Couldn't load that sample. Try another one.");
+      return;
+    }
+    setPreparing(false);
+    setScanLine(0);
+    setPhase({ kind: "scanning" });
+    await new Promise((r) => setTimeout(r, SAMPLE_SCAN_MS));
+
+    // The saved part is only the AI's answer. The danger check always runs on today's rules.
+    const safety = checkSafety({
+      category: sample.diagnosis.device.category,
+      deviceName: sample.diagnosis.device.name,
+      description: sample.description,
+      hazards: sample.diagnosis.hazards,
+    });
+    setPhase({ kind: "result", result: { diagnosis: sample.diagnosis, safety, model: sample.model }, sample });
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     }
   }
 
@@ -248,15 +288,27 @@ export function RepairLab() {
               </p>
             </div>
             {(formError || phase.kind === "error") && (
-              <p className="mt-4 rounded-[10px] bg-ground-deep px-4 py-3 font-bold text-amber" role="alert">
-                {formError ?? (phase.kind === "error" ? phase.message : "")}
-              </p>
+              <div className="mt-4 rounded-[10px] bg-ground-deep px-4 py-3" role="alert">
+                <p className="font-bold text-amber">{formError ?? (phase.kind === "error" ? phase.message : "")}</p>
+                {phase.kind === "error" && (
+                  <p className="mt-1 text-sm text-bone-dim">You can still try one of the sample patients below.</p>
+                )}
+              </div>
             )}
+
+            {!scanning && <SamplePicker samples={SAMPLES} disabled={preparing} onPick={openSample} />}
           </Station>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-panel px-5 py-4">
             <p className="min-w-0 text-bone-dim">
-              {description.trim() ? (
+              {phase.sample ? (
+                <>
+                  Sample patient: <span className="text-bone">&ldquo;{phase.sample.description}&rdquo;</span>
+                  <span className="mt-0.5 block text-sm text-bone-faint">
+                    Saved result from a real AI diagnosis. The danger check just ran live.
+                  </span>
+                </>
+              ) : description.trim() ? (
                 <>
                   You said: <span className="text-bone">&ldquo;{description.trim()}&rdquo;</span>
                 </>

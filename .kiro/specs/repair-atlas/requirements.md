@@ -68,3 +68,11 @@ RepairAtlas helps people diagnose and fix broken electronics and household appli
 3. WHEN an iFixit guide is open THEN its difficulty and time SHALL replace the AI estimates, and each value SHALL say whether it came from iFixit or the AI.
 4. WHEN the verdict is "Probably not worth fixing" THEN the system SHALL show safe recycling advice and links to find a repair shop or e-waste recycling.
 5. WHEN the user reports that the device works again THEN the system SHALL show an "It's alive!" message and add one to a counter stored only in that browser.
+
+## Requirement 8: Sample patients
+**User story:** As a judge or visitor without a broken device, I want to try the lab in one click, so that I can see the whole flow even when the AI is busy.
+
+1. The intake screen SHALL offer sample patients with a photo and a description.
+2. Opening a sample SHALL NOT call the AI. It SHALL use a saved result from a real AI diagnosis and say so on screen.
+3. The danger check SHALL run live on the saved result, using the current rules.
+4. At least one sample SHALL produce STOP, so the danger check can be demonstrated.

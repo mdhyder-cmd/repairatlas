@@ -9,7 +9,11 @@ Built for **Kiroween 2026** (Frankenstein category): Gemini vision, iFixit's rep
 2. **Diagnosis.** One Gemini call identifies the device and returns likely causes and questions.
 3. **Danger check.** Fixed code rules in `src/lib/safety.ts` decide OK, CAUTION or STOP. The AI can raise the level but never lower it. STOP hides all repair steps.
 4. **Doctor questions.** Your answers re-rank the causes on your device, with no extra AI call.
-5. **Repair.** Real iFixit guides as a checklist, each step labelled "From iFixit" and credited to its author.
+5. **Point at the part.** Green boxes on your own photo show the suspect part.
+6. **Fix or recycle.** Fixed rules weigh difficulty and part cost, and point to safe recycling when a repair isn't worth it.
+7. **Repair.** Real iFixit guides as a checklist, each step labelled "From iFixit" and credited to its author. Finish with "It's alive!".
+
+**Live:** https://repairatlas.vercel.app. No broken device handy? Click a sample patient.
 
 ## Run it locally
 1. Install Node.js 22 or newer.
@@ -21,6 +25,8 @@ Built for **Kiroween 2026** (Frankenstein category): Gemini vision, iFixit's rep
 - `npm test`: unit tests (fake AI replies, no network)
 - `npm run typecheck`, `npm run lint`, `npm run build`
 - `node scripts/shoot.mjs`: walks the flow in Chrome with a faked diagnosis and saves screenshots (needs `npm run dev` running)
+- `node scripts/capture-samples.mjs`: re-captures the sample patients with real Gemini (uses 4 requests)
+- Sample photos in `public/samples/` are AI-generated illustrations, not real devices.
 
 ## How Kiro was used
 - **Spec:** `.kiro/specs/repair-atlas/` (requirements, design, tasks)

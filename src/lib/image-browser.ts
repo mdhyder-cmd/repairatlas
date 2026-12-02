@@ -11,7 +11,7 @@ export type PreparedPhoto = {
 };
 
 /** Decodes, rotates per EXIF, shrinks to 1024 px and re-encodes as JPEG. Browser only. */
-export async function preparePhoto(file: File): Promise<PreparedPhoto> {
+export async function preparePhoto(file: Blob): Promise<PreparedPhoto> {
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });

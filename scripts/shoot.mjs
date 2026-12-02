@@ -129,6 +129,21 @@ for (const [label, vp] of [["desktop", desktop], ["mobile", mobile]]) {
     await page.waitForTimeout(800);
   });
 
+  // Sample patients use saved results, so these never call the AI.
+  await run(`${label}-sample-fan`, vp, toaster, async (page) => {
+    await page.getByRole("button", { name: "Wobbly fan" }).click();
+    await page.getByText("Likely causes").waitFor({ timeout: 10000 });
+    await page.waitForTimeout(800);
+    await page.evaluate(() => window.scrollTo(0, 0));
+  });
+
+  await run(`${label}-sample-stop`, vp, toaster, async (page) => {
+    await page.getByRole("button", { name: "Swollen battery" }).click();
+    await page.getByText("Stop. Don't repair this at home.").waitFor({ timeout: 10000 });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => window.scrollTo(0, 0));
+  });
+
   await run(`${label}-stop`, vp, swollen, async (page) => {
     await page.getByRole("textbox").fill("Back of my phone is bulging and the screen is lifting");
     await page.getByRole("button", { name: "Diagnose" }).click();

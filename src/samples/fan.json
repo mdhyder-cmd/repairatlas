@@ -1,0 +1,75 @@
+{
+  "id": "fan",
+  "description": "Fan wobbles and makes a ticking noise when it spins",
+  "model": "gemini-3.5-flash-lite",
+  "capturedAt": "2026-12-02",
+  "diagnosis": {
+    "device": {
+      "name": "Desk fan",
+      "category": "fan",
+      "confidence": 0.95
+    },
+    "summary": "The fan blade is cracked and unbalanced, causing it to wobble and make a ticking noise as it spins.",
+    "hazards": [
+      "mains_voltage_inside"
+    ],
+    "causes": [
+      {
+        "id": "cracked-blade",
+        "title": "Cracked fan blade",
+        "why": "A visible fracture on one blade throws off the rotational balance and creates a ticking sound.",
+        "likelihood": 0.8,
+        "ifixitQuery": "desk fan blade replacement",
+        "quickCheck": "Unplug the fan and inspect each blade closely for cracks.",
+        "difficulty": "easy",
+        "partCost": "medium",
+        "minutes": 15
+      },
+      {
+        "id": "loose-blade",
+        "title": "Loose blade on shaft",
+        "why": "The fan blade may be slipping or poorly secured on the motor shaft, causing a wobble.",
+        "likelihood": 0.2,
+        "ifixitQuery": "desk fan repair",
+        "quickCheck": "Gently try to wiggle the blade assembly up and down or front to back on the shaft.",
+        "difficulty": "easy",
+        "partCost": "none",
+        "minutes": 10
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1-1",
+        "text": "Can you see a visible crack on any of the fan blades?",
+        "yesFavors": [
+          "cracked-blade"
+        ],
+        "noFavors": [
+          "loose-blade"
+        ]
+      },
+      {
+        "id": "q2-2",
+        "text": "Does the entire plastic blade assembly feel loose when you gently shake it side to side?",
+        "yesFavors": [
+          "loose-blade"
+        ],
+        "noFavors": [
+          "cracked-blade"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "causeId": "cracked-blade",
+        "label": "Cracked fan blade",
+        "box": [
+          376,
+          517,
+          646,
+          750
+        ]
+      }
+    ]
+  }
+}

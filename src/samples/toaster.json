@@ -1,0 +1,88 @@
+{
+  "id": "toaster",
+  "description": "Toaster clicks down but one slot never heats",
+  "model": "gemini-3.5-flash-lite",
+  "capturedAt": "2026-12-02",
+  "diagnosis": {
+    "device": {
+      "name": "Standard two-slice toaster",
+      "category": "small_kitchen_appliance",
+      "confidence": 0.95
+    },
+    "summary": "One of the heating element wires is likely broken or disconnected on the non-working side.",
+    "hazards": [
+      "mains_voltage_inside"
+    ],
+    "causes": [
+      {
+        "id": "broken-heating-element",
+        "title": "Broken heating wire",
+        "why": "The mechanical lever works and clicks down, but one slot fails completely, pointing to an open circuit in that slot's heating wire.",
+        "likelihood": 0.6000000000000001,
+        "ifixitQuery": "toaster heating element repair",
+        "quickCheck": "Look inside the cold, unplugged toaster slot with a flashlight to see if the wire is snapped.",
+        "difficulty": "difficult",
+        "partCost": "medium",
+        "minutes": 45
+      },
+      {
+        "id": "loose-internal-wire",
+        "title": "Disconnected internal wire",
+        "why": "A crimp or solder joint feeding power specifically to that slot's element may have come loose inside.",
+        "likelihood": 0.30000000000000004,
+        "ifixitQuery": "toaster internal wiring repair",
+        "quickCheck": "Shake the unplugged toaster gently to listen if any small metal part or screw is rattling inside.",
+        "difficulty": "moderate",
+        "partCost": "none",
+        "minutes": 30
+      },
+      {
+        "id": "stuck-switch-contact",
+        "title": "Faulty internal switch contact",
+        "why": "Multi-slot toasters often use separate internal switches for each side, and one switch contact might not be closing properly.",
+        "likelihood": 0.10000000000000002,
+        "ifixitQuery": "toaster switch repair",
+        "quickCheck": "Press down the lever slowly and listen carefully for a separate click or snap sound inside.",
+        "difficulty": "moderate",
+        "partCost": "small",
+        "minutes": 30
+      }
+    ],
+    "questions": [
+      {
+        "id": "visible-break-1",
+        "text": "Looking closely into the cold slot with a flashlight, can you see a visible gap or break in the metal ribbon wire?",
+        "yesFavors": [
+          "broken-heating-element"
+        ],
+        "noFavors": [
+          "loose-internal-wire",
+          "stuck-switch-contact"
+        ]
+      },
+      {
+        "id": "lever-feel-2",
+        "text": "Does the lever for the broken side feel slightly different or less springy compared to the working side?",
+        "yesFavors": [
+          "stuck-switch-contact"
+        ],
+        "noFavors": [
+          "broken-heating-element",
+          "loose-internal-wire"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "causeId": "broken-heating-element",
+        "label": "Heating element wire",
+        "box": [
+          71,
+          256,
+          405,
+          771
+        ]
+      }
+    ]
+  }
+}

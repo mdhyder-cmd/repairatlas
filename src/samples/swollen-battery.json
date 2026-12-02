@@ -1,0 +1,77 @@
+{
+  "id": "swollen-battery",
+  "description": "Phone got hot while charging and now the case is bulging",
+  "model": "gemini-3.5-flash-lite",
+  "capturedAt": "2026-12-02",
+  "diagnosis": {
+    "device": {
+      "name": "Smartphone",
+      "category": "phone",
+      "confidence": 0.95
+    },
+    "summary": "The phone battery has failed and swollen dangerously due to overheating during charging.",
+    "hazards": [
+      "swollen_battery",
+      "damaged_lithium_battery",
+      "smoke_or_burning"
+    ],
+    "causes": [
+      {
+        "id": "swollen-battery",
+        "title": "Degraded swollen lithium-ion battery",
+        "why": "Overheating during charge caused gas buildup inside the battery pouch, pushing the screen and case apart.",
+        "likelihood": 0.85,
+        "ifixitQuery": "smartphone battery replacement",
+        "quickCheck": "Look closely at the opening edge to see if the shiny silver battery pouch is visibly bulging outward.",
+        "difficulty": "moderate",
+        "partCost": "small",
+        "minutes": 30
+      },
+      {
+        "id": "faulty-charger",
+        "title": "Faulty charger supplying incorrect voltage",
+        "why": "A damaged power adapter may have overcharged the battery, leading to thermal runaway and expansion.",
+        "likelihood": 0.15,
+        "ifixitQuery": "how to test phone charger",
+        "quickCheck": "Plug a different phone or device into the same charger and cable to see if it also becomes excessively hot.",
+        "difficulty": "very_easy",
+        "partCost": "small",
+        "minutes": 5
+      }
+    ],
+    "questions": [
+      {
+        "id": "battery-pouch-visible-1",
+        "text": "Do you see a bulging silver or black pouch pushing the screen or back cover open?",
+        "yesFavors": [
+          "swollen-battery"
+        ],
+        "noFavors": [
+          "faulty-charger"
+        ]
+      },
+      {
+        "id": "other-devices-hot-2",
+        "text": "Did the same charger make another device unusually hot?",
+        "yesFavors": [
+          "faulty-charger"
+        ],
+        "noFavors": [
+          "swollen-battery"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "causeId": "swollen-battery",
+        "label": "Swollen battery",
+        "box": [
+          620,
+          297,
+          751,
+          697
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "phone-screen",
+  "description": "Dropped my phone, the screen is cracked but it still turns on",
+  "model": "gemini-3.5-flash-lite",
+  "capturedAt": "2026-12-02",
+  "diagnosis": {
+    "device": {
+      "name": "Smartphone",
+      "category": "phone",
+      "confidence": 0.95
+    },
+    "summary": "The glass screen is severely cracked from a drop, though the underlying display panel and phone electronics still function.",
+    "hazards": [
+      "sharp_glass"
+    ],
+    "causes": [
+      {
+        "id": "cracked-glass-only",
+        "title": "Cracked Outer Glass",
+        "why": "The impact shattered the top glass layer while the touch sensor and LCD underneath continue to work.",
+        "likelihood": 0.6000000000000001,
+        "ifixitQuery": "smartphone screen replacement",
+        "quickCheck": "Run your finger gently over the glass to check for loose shards and apply a screen protector to prevent cuts.",
+        "difficulty": "moderate",
+        "partCost": "medium",
+        "minutes": 45
+      },
+      {
+        "id": "broken-digitizer",
+        "title": "Damaged Touch Digitizer",
+        "why": "The drop broke the touch sensor layer beneath the glass, preventing touch inputs from registering properly.",
+        "likelihood": 0.30000000000000004,
+        "ifixitQuery": "smartphone digitizer replacement",
+        "quickCheck": "Try tapping and swiping across different areas of the screen to see if touch input responds.",
+        "difficulty": "moderate",
+        "partCost": "medium",
+        "minutes": 45
+      },
+      {
+        "id": "broken-oled-lcd",
+        "title": "Broken Display Panel",
+        "why": "Internal display damage can cause lines, black spots, or a completely black screen even if the phone powers on.",
+        "likelihood": 0.10000000000000002,
+        "ifixitQuery": "smartphone screen replacement",
+        "quickCheck": "Turn off the lights in the room to check if you can see any faint glowing lines or images behind the cracks.",
+        "difficulty": "moderate",
+        "partCost": "large",
+        "minutes": 45
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-touch-1",
+        "text": "Does the phone still respond normally to your touch inputs across the entire screen?",
+        "yesFavors": [
+          "cracked-glass-only"
+        ],
+        "noFavors": [
+          "broken-digitizer",
+          "broken-oled-lcd"
+        ]
+      },
+      {
+        "id": "q-display-2",
+        "text": "Do you see any colored lines, bleeding ink spots, or totally black areas beneath the cracks when it is turned on?",
+        "yesFavors": [
+          "broken-oled-lcd"
+        ],
+        "noFavors": [
+          "cracked-glass-only",
+          "broken-digitizer"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "causeId": "cracked-glass-only",
+        "label": "Cracked screen glass",
+        "box": [
+          47,
+          264,
+          970,
+          727
+        ]
+      }
+    ]
+  }
+}

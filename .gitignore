@@ -39,6 +39,8 @@ yarn-error.log*
 
 # local test photos (some are third-party images, not ours to publish)
 /scripts/test-*.jpg
+# full-size originals; the web-sized copies live in public/samples
+/scripts/incoming/
 
 # typescript
 *.tsbuildinfo
