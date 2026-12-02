@@ -41,4 +41,9 @@
 
 - [ ] 9b. Final design review and polish (Day 3)
 
-- [ ] 10. Deploy to Vercel, README, Kiro write-up, video script (Day 3–4)
+- [x] 10. Deploy to Vercel, README, Kiro write-up, video script
+  - Live at https://repairatlas.vercel.app, auto-deploys from GitHub `main`
+  - `docs/devpost.md` (submission text) and `docs/video-script.md` (shot list)
+  - Fixed iFixit search: filler words made 7 of 10 sample causes find no guide; now all 10 do
+
+- [ ] 11. Record the demo video and submit on Devpost (builder)

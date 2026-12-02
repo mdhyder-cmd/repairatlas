@@ -42,7 +42,7 @@ Work from the photo (if any) and the user's description.
 - List 2 to 4 likely causes, most likely first. Likelihoods should add up to about 1.
 - Write 2 to 3 yes/no questions that a non-expert can answer by looking, listening or trying a button, without opening the device. Each question must split the causes: put cause ids in yesFavors and noFavors.
 - "quickCheck" must be safe for a beginner and must not involve opening the device.
-- "ifixitQuery" is a short search phrase in the style of an iFixit guide title, e.g. "Dell XPS 13 9360 battery replacement" or "toaster heating element".
+- "ifixitQuery" is 2 to 4 plain words that iFixit guide titles use: the device type and the part, e.g. "toaster heating element", "phone screen replacement", "desk fan blade", "Dell XPS 13 battery replacement". iFixit needs every word to match, so leave out words like "repair", "fix", "internal" and "smartphone" (say "phone").
 - "difficulty", "partCost" and "minutes" are honest estimates for a beginner with basic tools. Do not make a repair sound easier than it is.
 - "hazards": flag a hazard when the photo shows it, the user describes it, or it comes with this type of device (e.g. mains_voltage_inside for anything that plugs into the wall). If the evidence suggests a hazard but you are not sure, flag it. Do not flag a hazard only because one of your guessed causes might involve it. Meanings:
   swollen_battery: a lithium battery that is swollen, bulging or pushing a case or screen apart.

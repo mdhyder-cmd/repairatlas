@@ -178,15 +178,48 @@ function stepImages(media: { type: string; data: unknown } | null | undefined): 
     .slice(0, 3);
 }
 
+/**
+ * iFixit's search needs every word to match, so filler words like "repair" or
+ * "internal" make it find nothing. These are dropped or swapped for the words
+ * iFixit's guide titles actually use.
+ */
+const FILLER_WORDS = new Set([
+  "repair", "repairs", "repairing", "fix", "fixing", "how", "to", "test", "testing", "the", "a", "an",
+  "internal", "inside", "issue", "problem", "broken", "faulty", "damaged", "failure", "guide",
+]);
+const SYNONYMS: Record<string, string> = {
+  smartphone: "phone",
+  mobile: "phone",
+  cellphone: "phone",
+  wiring: "wire",
+  wires: "wire",
+};
+
+const MAX_VARIANTS = 5;
+
 /** Query variants from most to least specific, used when a search finds nothing. */
 export function queryVariants(query: string): string[] {
   const words = query.trim().replace(/\s+/g, " ").split(" ").filter(Boolean);
+  const plain = words
+    .map((w) => SYNONYMS[w.toLowerCase()] ?? w)
+    .filter((w) => !FILLER_WORDS.has(w.toLowerCase()));
+  const noModel = plain.filter((w) => !/\d/.test(w));
   const variants = [
     words.join(" "),
-    words.filter((w) => !/\d/.test(w)).join(" "),
-    words.slice(-3).join(" "),
+    plain.join(" "),
+    noModel.join(" "),
+    noModel.slice(-3).join(" "),
+    noModel.slice(-2).join(" "),
   ];
-  return [...new Set(variants.map((v) => v.slice(0, 100)).filter((v) => v.length >= 3))];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const v of variants) {
+    const key = v.toLowerCase().slice(0, 100);
+    if (key.length < 3 || seen.has(key)) continue;
+    seen.add(key);
+    out.push(v.slice(0, 100));
+  }
+  return out.slice(0, MAX_VARIANTS);
 }
 
 export async function searchGuides(query: string, fetchFn: FetchFn = fetch): Promise<GuideSummary[]> {

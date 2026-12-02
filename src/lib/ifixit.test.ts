@@ -70,8 +70,24 @@ describe("queryVariants", () => {
       "Galaxy S21 charging port replacement",
       "Galaxy charging port replacement",
       "charging port replacement",
+      "port replacement",
     ]);
     expect(queryVariants("toaster")).toEqual(["toaster"]);
+  });
+
+  // Each of these found 0 guides on iFixit until the filler words were removed.
+  it.each([
+    ["toaster heating element repair", "toaster heating element"],
+    ["toaster internal wiring repair", "toaster wire"],
+    ["smartphone screen replacement", "phone screen replacement"],
+    ["smartphone battery replacement", "phone battery replacement"],
+    ["desk fan repair", "desk fan"],
+    ["how to test phone charger", "phone charger"],
+  ])("tries '%s' as '%s'", (query, cleaned) => {
+    const variants = queryVariants(query);
+    expect(variants[0]).toBe(query);
+    expect(variants).toContain(cleaned);
+    expect(variants.length).toBeLessThanOrEqual(5);
   });
 });
 
