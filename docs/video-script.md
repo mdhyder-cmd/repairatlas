@@ -1,4 +1,32 @@
-# Demo video script (about 2 min 45 s, keep it under 3 minutes)
+# Demo video
+
+**The finished video is already made:** `videos/repairatlas/out/video.mp4` (1 min 58 s, 1080p). Its source is in `videos/repairatlas/` (narration in `script.md`, motion graphics in `scenes.js`, app recordings in `recordings/`). Re-make it with `npx --yes explainroo render videos/repairatlas`.
+
+## YouTube upload
+- **Title:** RepairAtlas: Kiroween 2026 (Frankenstein)
+- **Visibility:** Public
+- **Thumbnail:** `videos/repairatlas/out/video.cover.jpg`
+- **Subtitles:** upload `videos/repairatlas/out/video.srt` (English)
+- **Description:**
+
+```
+RepairAtlas: photograph a broken device, get a danger check the AI can't override, answer a few yes/no questions, see the faulty part marked on your photo, and follow a real iFixit repair guide.
+
+Try it: https://repairatlas.vercel.app
+Code: https://github.com/mdhyder-cmd/repairatlas
+Built solo with Kiro for Kiroween 2026 (Frankenstein category).
+
+0:00 RepairAtlas: bring broken things back to life
+0:15 The idea
+0:30 The demo
+1:30 Built with Kiro
+
+E-waste figure: Global E-waste Monitor 2024 (ITU and UNITAR). Repair guides by their authors on iFixit, CC BY-NC-SA 3.0. Sample photos are AI-generated illustrations; their results were saved from a real Gemini diagnosis.
+```
+
+---
+
+# Backup: record it yourself (about 2 min 45 s, keep it under 3 minutes)
 
 Record on the **live site** (https://repairatlas.vercel.app) in Chrome, full screen, not on localhost. Read the lines in quotes out loud. Each shot says what to click.
 

@@ -56,7 +56,7 @@ The whole app was built inside Kiro by a solo builder working with Kiro's agent.
 - **Hooks** (`.kiro/hooks/`):
   - *Run unit tests on save* runs the Vitest suite whenever a file under `src/` is saved.
   - *Guard the danger check* fires when `safety.ts` or its tests change, and makes the agent confirm that no STOP rule was removed or weakened and that every new rule has a test.
-- **Skills:** Kiro's Impeccable design skill shaped the lab's visual direction and ran its design checks on the components.
+- **Skills:** Kiro's Impeccable design skill shaped the lab's visual direction and ran its design checks on the components. The explainroo skill made the demo video inside Kiro: it recorded the live site, drew the motion graphics and generated the narration locally. The video's source is in `videos/repairatlas/`.
 
 ### Challenges we ran into
 - **The first real AI call failed** with a 400. The current Gemini API wants text and photo wrapped as one "user input" step, not the older format. Fixed, and recorded in steering.

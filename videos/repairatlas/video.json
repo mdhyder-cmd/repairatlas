@@ -1,0 +1,21 @@
+{
+  "title": "RepairAtlas: bring broken things back to life",
+  "theme": "look.json",
+  "size": "16:9",
+  "voice": "af_heart",
+  "music": true,
+  "captions": "auto",
+  "watermark": false,
+  "defaults": "0.6",
+  "heard": {
+    "repairatlas.vercel.app": ["repairatlas.versal.app", "repair atlas versal app", "repairatlas versal app"],
+    "tonnes": ["tons"],
+    "in code": ["encode"],
+    "iFixit": ["fixit"]
+  },
+  "fonts": [
+    { "family": "Big Shoulders", "src": "assets/fonts/BigShoulders-800.woff2", "weight": 800 },
+    { "family": "Atkinson Hyperlegible Next", "src": "assets/fonts/AtkinsonNext-400.woff2", "weight": 400 },
+    { "family": "Atkinson Hyperlegible Next", "src": "assets/fonts/AtkinsonNext-700.woff2", "weight": 700 }
+  ]
+}

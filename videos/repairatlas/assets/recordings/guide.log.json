@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "url": "https://repairatlas.vercel.app/",
+  "width": 1120,
+  "height": 546,
+  "locale": "en-US",
+  "duration": 24.76,
+  "start": 7.005,
+  "end": 24.531,
+  "cursor": {
+    "x": 560,
+    "y": 273
+  },
+  "script": "5ea4f5fd37147aea",
+  "changes": true,
+  "steps": [
+    {
+      "step": 1,
+      "do": "scroll",
+      "start": 1.328,
+      "text": "No broken device handy? Try a sample patient.",
+      "before": true,
+      "t": 1.328,
+      "box": {
+        "x": 787,
+        "y": 273,
+        "w": 555,
+        "h": 24
+      },
+      "match": {
+        "tag": "h3",
+        "text": "No broken device handy? Try a sample patient.",
+        "selector": "h3.font-bold"
+      },
+      "until": 2.073,
+      "end": 2.444
+    },
+    {
+      "step": 2,
+      "do": "click",
+      "start": 2.449,
+      "text": "Cold toaster",
+      "before": true,
+      "box": {
+        "x": 574,
+        "y": 403,
+        "w": 130,
+        "h": 165
+      },
+      "match": {
+        "tag": "button",
+        "text": "Cold toaster",
+        "selector": "li:nth-of-type(1) > button"
+      },
+      "move": {
+        "t0": 2.454,
+        "t1": 2.939,
+        "x0": 560,
+        "y0": 273,
+        "x1": 574,
+        "y1": 403
+      },
+      "click": 3.167,
+      "t": 3.167,
+      "changed": true,
+      "end": 3.962
+    },
+    {
+      "step": 3,
+      "do": "wait",
+      "start": 5.004,
+      "text": "Careful. Read this before you start.",
+      "before": true,
+      "t": 5.004,
+      "box": {
+        "x": 793,
+        "y": 84,
+        "w": 488,
+        "h": 36
+      },
+      "match": {
+        "tag": "h2",
+        "text": "CAREFUL. READ THIS BEFORE YOU START.",
+        "selector": "#caution-title"
+      },
+      "changed": false,
+      "end": 5.319
+    },
+    {
+      "step": 4,
+      "do": "scroll",
+      "start": 5.328,
+      "text": "Find repair guides",
+      "before": true,
+      "t": 5.328,
+      "box": {
+        "x": 604,
+        "y": 273,
+        "w": 190,
+        "h": 44
+      },
+      "match": {
+        "tag": "button",
+        "text": "Find repair guides",
+        "selector": "li:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)"
+      },
+      "until": 6.231,
+      "end": 6.602
+    },
+    {
+      "step": 5,
+      "do": "click",
+      "start": 7.005,
+      "text": "Find repair guides",
+      "nth": 1,
+      "cue": "tells",
+      "box": {
+        "x": 604,
+        "y": 273,
+        "w": 190,
+        "h": 44
+      },
+      "match": {
+        "tag": "button",
+        "text": "Find repair guides",
+        "selector": "li:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1)"
+      },
+      "move": {
+        "t0": 7.011,
+        "t1": 7.506,
+        "x0": 574,
+        "y0": 403,
+        "x1": 604,
+        "y1": 273
+      },
+      "click": 7.737,
+      "t": 7.737,
+      "changed": true,
+      "end": 8.556
+    },
+    {
+      "step": 6,
+      "do": "wait",
+      "start": 8.558,
+      "text": "Pick a repair guide",
+      "t": 8.558,
+      "box": {
+        "x": 787,
+        "y": 453,
+        "w": 555,
+        "h": 24
+      },
+      "match": {
+        "tag": "h3",
+        "text": "Pick a repair guide",
+        "selector": "h3.mb-3"
+      },
+      "changed": true,
+      "end": 9.396
+    },
+    {
+      "step": 7,
+      "do": "zoom",
+      "start": 9.398,
+      "selector": "section[aria-labelledby=\"verdict-title\"]",
+      "cue": "worth",
+      "box": {
+        "x": 787,
+        "y": 277,
+        "w": 555,
+        "h": 281
+      },
+      "match": {
+        "tag": "section",
+        "text": "GET A REPAIR SHOP QUOTE Hard work with a pricey part. One mistake could cost ...",
+        "selector": "section.bg-panel-raised"
+      },
+      "t": 9.401,
+      "end": 10.716
+    },
+    {
+      "step": 8,
+      "do": "zoom",
+      "start": 10.718,
+      "cue": "#open",
+      "t": 10.718,
+      "end": 12.032
+    },
+    {
+      "step": 9,
+      "do": "click",
+      "start": 12.034,
+      "text": "Magimix Vision Toaster - heating element replacement",
+      "cue": "#open",
+      "box": {
+        "x": 839,
+        "y": 513,
+        "w": 412,
+        "h": 22
+      },
+      "match": {
+        "tag": "span",
+        "text": "Magimix Vision Toaster - heating element replacement",
+        "selector": "li:nth-of-type(1) > button > span > span:nth-of-type(1)"
+      },
+      "move": {
+        "t0": 12.045,
+        "t1": 12.54,
+        "x0": 604,
+        "y0": 273,
+        "x1": 839,
+        "y1": 513
+      },
+      "click": 12.763,
+      "t": 12.763,
+      "changed": true,
+      "end": 13.558
+    },
+    {
+      "step": 10,
+      "do": "wait",
+      "start": 13.56,
+      "text": "0 of 5 steps done",
+      "t": 13.56,
+      "box": {
+        "x": 787,
+        "y": 532,
+        "w": 555,
+        "h": 24
+      },
+      "match": {
+        "tag": "p",
+        "text": "0 of 5 steps done",
+        "selector": "p.font-bold"
+      },
+      "changed": false,
+      "end": 13.885
+    },
+    {
+      "step": 11,
+      "do": "scroll",
+      "start": 13.886,
+      "text": "End Panel Removal - Bottom Screws",
+      "t": 13.886,
+      "box": {
+        "x": 704,
+        "y": 273,
+        "w": 293,
+        "h": 24
+      },
+      "match": {
+        "tag": "span",
+        "text": "1.End Panel Removal - Bottom Screws",
+        "selector": "li:nth-of-type(1) > label > span > span > span:nth-of-type(1)"
+      },
+      "until": 14.464,
+      "end": 14.833
+    },
+    {
+      "step": 12,
+      "do": "zoom",
+      "start": 14.835,
+      "selector": "li:has(input[type=checkbox])",
+      "nth": 1,
+      "cue": "#steps",
+      "align": "top",
+      "box": {
+        "x": 787,
+        "y": 401,
+        "w": 555,
+        "h": 313
+      },
+      "match": {
+        "tag": "li",
+        "text": "1.End Panel Removal - Bottom Screws FROM IFIXIT Remove the crumb tray first R...",
+        "selector": "div:nth-of-type(2) > ol > li:nth-of-type(1)"
+      },
+      "t": 14.839,
+      "end": 16.139
+    },
+    {
+      "step": 13,
+      "do": "click",
+      "start": 16.142,
+      "text": "End Panel Removal - Bottom Screws",
+      "cue": "#tick",
+      "box": {
+        "x": 704,
+        "y": 273,
+        "w": 293,
+        "h": 24
+      },
+      "match": {
+        "tag": "span",
+        "text": "1.End Panel Removal - Bottom Screws",
+        "selector": "li:nth-of-type(1) > label > span > span > span:nth-of-type(1)"
+      },
+      "move": {
+        "t0": 16.154,
+        "t1": 16.626,
+        "x0": 839,
+        "y0": 513,
+        "x1": 704,
+        "y1": 273
+      },
+      "click": 16.856,
+      "t": 16.856,
+      "changed": true,
+      "end": 17.662
+    },
+    {
+      "step": 14,
+      "do": "zoom",
+      "start": 17.665,
+      "cue": "tick",
+      "t": 17.665,
+      "end": 18.971
+    },
+    {
+      "step": 15,
+      "do": "scroll",
+      "start": 18.973,
+      "text": "Did it work?",
+      "cue": "tick",
+      "t": 18.973,
+      "box": {
+        "x": 787,
+        "y": 273,
+        "w": 507,
+        "h": 36
+      },
+      "match": {
+        "tag": "h3",
+        "text": "DID IT WORK?",
+        "selector": "section:nth-of-type(2) > h3"
+      },
+      "until": 19.992,
+      "end": 20.361
+    },
+    {
+      "step": 16,
+      "do": "click",
+      "start": 20.364,
+      "text": "It works again",
+      "cue": "alive",
+      "box": {
+        "x": 626,
+        "y": 359,
+        "w": 185,
+        "h": 48
+      },
+      "match": {
+        "tag": "button",
+        "text": "It works again",
+        "selector": "button.min-h-12"
+      },
+      "move": {
+        "t0": 20.372,
+        "t1": 20.846,
+        "x0": 704,
+        "y0": 273,
+        "x1": 626,
+        "y1": 359
+      },
+      "click": 21.083,
+      "t": 21.083,
+      "changed": true,
+      "end": 21.883
+    },
+    {
+      "step": 17,
+      "do": "wait",
+      "start": 21.885,
+      "text": "It's alive!",
+      "t": 21.885,
+      "box": {
+        "x": 787,
+        "y": 285,
+        "w": 507,
+        "h": 60
+      },
+      "match": {
+        "tag": "p",
+        "text": "IT'S ALIVE!",
+        "selector": "p.nameplate"
+      },
+      "changed": false,
+      "end": 22.197
+    },
+    {
+      "step": 18,
+      "do": "zoom",
+      "start": 22.199,
+      "selector": "section[role=status]",
+      "box": {
+        "x": 787,
+        "y": 317,
+        "w": 555,
+        "h": 172
+      },
+      "match": {
+        "tag": "section",
+        "text": "IT'S ALIVE! Your first device brought back to life on this browser. One less ...",
+        "selector": "section.bg-volt"
+      },
+      "t": 22.203,
+      "end": 23.512
+    }
+  ],
+  "blur": []
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://repairatlas.vercel.app",
+  "viewport": { "width": 1120, "height": 546 },
+  "steps": [
+    { "do": "scroll", "text": "No broken device handy? Try a sample patient.", "before": true },
+    { "do": "click", "text": "Cold toaster", "cue": "patient" },
+    { "do": "zoom", "selector": "img[alt^=\"Your photo\"]", "cue": "#click" },
+    { "do": "wait", "text": "Careful. Read this before you start." },
+    { "do": "zoom", "cue": "#danger" },
+    { "do": "scroll", "text": "Careful. Read this before you start.", "cue": "#danger" },
+    { "do": "zoom", "selector": "section[aria-labelledby=\"caution-title\"]", "cue": "#danger" },
+    { "do": "mark", "name": "unplug", "cue": "#unplug" }
+  ]
+}

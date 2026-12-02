@@ -1,0 +1,14 @@
+{
+  "url": "https://repairatlas.vercel.app",
+  "viewport": { "width": 1120, "height": 546 },
+  "steps": [
+    { "do": "scroll", "text": "No broken device handy? Try a sample patient.", "before": true },
+    { "do": "click", "text": "Swollen battery", "cue": "swollen" },
+    { "do": "wait", "text": "Stop. Don't repair this at home." },
+    { "do": "scroll", "text": "Stop. Don't repair this at home." },
+    { "do": "zoom", "selector": "section[aria-labelledby=\"stop-title\"] h2", "cue": "#stop" },
+    { "do": "zoom", "cue": "#hide" },
+    { "do": "scroll", "text": "Find a repair shop", "cue": "#hide" },
+    { "do": "zoom", "selector": "section[aria-labelledby=\"stop-title\"] ul", "align": "top", "cue": "#hide" }
+  ]
+}

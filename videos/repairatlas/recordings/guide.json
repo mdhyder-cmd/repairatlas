@@ -1,0 +1,25 @@
+{
+  "url": "https://repairatlas.vercel.app",
+  "viewport": { "width": 1120, "height": 546 },
+  "pace": 1.3,
+  "steps": [
+    { "do": "scroll", "text": "No broken device handy? Try a sample patient.", "before": true },
+    { "do": "click", "text": "Cold toaster", "before": true },
+    { "do": "wait", "text": "Careful. Read this before you start.", "before": true },
+    { "do": "scroll", "text": "Find repair guides", "before": true },
+    { "do": "click", "text": "Find repair guides", "nth": 1, "cue": "tells" },
+    { "do": "wait", "text": "Pick a repair guide" },
+    { "do": "zoom", "selector": "section[aria-labelledby=\"verdict-title\"]", "cue": "worth" },
+    { "do": "zoom", "cue": "#open" },
+    { "do": "click", "text": "Magimix Vision Toaster - heating element replacement", "cue": "#open" },
+    { "do": "wait", "text": "0 of 5 steps done" },
+    { "do": "scroll", "text": "End Panel Removal - Bottom Screws" },
+    { "do": "zoom", "selector": "li:has(input[type=checkbox])", "nth": 1, "align": "top", "cue": "#steps" },
+    { "do": "click", "text": "End Panel Removal - Bottom Screws", "cue": "#tick" },
+    { "do": "zoom", "cue": "tick" },
+    { "do": "scroll", "text": "Did it work?", "cue": "tick", "duration": 0.9 },
+    { "do": "click", "text": "It works again", "cue": "alive" },
+    { "do": "wait", "text": "It's alive!" },
+    { "do": "zoom", "selector": "section[role=status]" }
+  ]
+}

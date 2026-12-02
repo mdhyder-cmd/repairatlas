@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "url": "https://repairatlas.vercel.app/",
+  "width": 1120,
+  "height": 546,
+  "locale": "en-US",
+  "duration": 13,
+  "start": 3.015,
+  "end": 13.056,
+  "cursor": {
+    "x": 560,
+    "y": 273
+  },
+  "script": "d1f9c06e836dda67",
+  "changes": true,
+  "steps": [
+    {
+      "step": 1,
+      "do": "scroll",
+      "start": 1.296,
+      "text": "No broken device handy? Try a sample patient.",
+      "before": true,
+      "t": 1.296,
+      "box": {
+        "x": 787,
+        "y": 273,
+        "w": 555,
+        "h": 24
+      },
+      "match": {
+        "tag": "h3",
+        "text": "No broken device handy? Try a sample patient.",
+        "selector": "h3.font-bold"
+      },
+      "until": 2.342,
+      "end": 2.609
+    },
+    {
+      "step": 2,
+      "do": "click",
+      "start": 3.015,
+      "text": "Swollen battery",
+      "cue": "swollen",
+      "box": {
+        "x": 999,
+        "y": 403,
+        "w": 130,
+        "h": 165
+      },
+      "match": {
+        "tag": "button",
+        "text": "Swollen battery",
+        "selector": "li:nth-of-type(4) > button"
+      },
+      "move": {
+        "t0": 3.02,
+        "t1": 3.639,
+        "x0": 560,
+        "y0": 273,
+        "x1": 999,
+        "y1": 403
+      },
+      "click": 3.867,
+      "t": 3.867,
+      "changed": true,
+      "end": 4.662
+    },
+    {
+      "step": 3,
+      "do": "wait",
+      "start": 4.664,
+      "text": "Stop. Don't repair this at home.",
+      "t": 4.664,
+      "box": {
+        "x": 815,
+        "y": 114,
+        "w": 499,
+        "h": 96
+      },
+      "match": {
+        "tag": "h2",
+        "text": "STOP. DON'T REPAIR THIS AT HOME.",
+        "selector": "#stop-title"
+      },
+      "changed": true,
+      "end": 6.015
+    },
+    {
+      "step": 4,
+      "do": "scroll",
+      "start": 6.016,
+      "text": "Stop. Don't repair this at home.",
+      "t": 6.016,
+      "box": {
+        "x": 815,
+        "y": 273,
+        "w": 499,
+        "h": 96
+      },
+      "match": {
+        "tag": "h2",
+        "text": "STOP. DON'T REPAIR THIS AT HOME.",
+        "selector": "#stop-title"
+      },
+      "until": 6.518,
+      "end": 6.791
+    },
+    {
+      "step": 5,
+      "do": "zoom",
+      "start": 6.793,
+      "selector": "section[aria-labelledby=\"stop-title\"] h2",
+      "cue": "#stop",
+      "box": {
+        "x": 815,
+        "y": 273,
+        "w": 499,
+        "h": 96
+      },
+      "match": {
+        "tag": "h2",
+        "text": "STOP. DON'T REPAIR THIS AT HOME.",
+        "selector": "#stop-title"
+      },
+      "t": 6.795,
+      "end": 8.106
+    },
+    {
+      "step": 6,
+      "do": "zoom",
+      "start": 8.108,
+      "cue": "#hide",
+      "t": 8.108,
+      "end": 9.418
+    },
+    {
+      "step": 7,
+      "do": "scroll",
+      "start": 9.42,
+      "text": "Find a repair shop",
+      "cue": "#hide",
+      "t": 9.42,
+      "box": {
+        "x": 611,
+        "y": 338,
+        "w": 204,
+        "h": 48
+      },
+      "match": {
+        "tag": "a",
+        "text": "Find a repair shop",
+        "selector": "a[href=\"https://www.google.com/maps/search/Smartphone%20repair%20shop%20near%20me\"]"
+      },
+      "until": 10.454,
+      "end": 10.732
+    },
+    {
+      "step": 8,
+      "do": "zoom",
+      "start": 10.734,
+      "selector": "section[aria-labelledby=\"stop-title\"] ul",
+      "cue": "#hide",
+      "align": "top",
+      "box": {
+        "x": 787,
+        "y": 162,
+        "w": 603,
+        "h": 265
+      },
+      "match": {
+        "tag": "ul",
+        "text": "A swollen or damaged lithium battery can catch fire or explode. Stop charging...",
+        "selector": "ul.space-y-px"
+      },
+      "t": 10.736,
+      "end": 12.045
+    }
+  ],
+  "blur": []
+}

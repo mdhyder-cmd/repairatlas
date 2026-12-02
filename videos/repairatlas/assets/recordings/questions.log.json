@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "url": "https://repairatlas.vercel.app/",
+  "width": 1120,
+  "height": 546,
+  "locale": "en-US",
+  "duration": 14.52,
+  "start": 6.066,
+  "end": 14.576,
+  "cursor": {
+    "x": 560,
+    "y": 273
+  },
+  "script": "82d8d99771eaf700",
+  "changes": true,
+  "steps": [
+    {
+      "step": 1,
+      "do": "scroll",
+      "start": 1.333,
+      "text": "No broken device handy? Try a sample patient.",
+      "before": true,
+      "t": 1.333,
+      "box": {
+        "x": 787,
+        "y": 273,
+        "w": 555,
+        "h": 24
+      },
+      "match": {
+        "tag": "h3",
+        "text": "No broken device handy? Try a sample patient.",
+        "selector": "h3.font-bold"
+      },
+      "until": 2.397,
+      "end": 2.626
+    },
+    {
+      "step": 2,
+      "do": "click",
+      "start": 2.631,
+      "text": "Cold toaster",
+      "before": true,
+      "box": {
+        "x": 574,
+        "y": 403,
+        "w": 130,
+        "h": 165
+      },
+      "match": {
+        "tag": "button",
+        "text": "Cold toaster",
+        "selector": "li:nth-of-type(1) > button"
+      },
+      "move": {
+        "t0": 2.635,
+        "t1": 3.25,
+        "x0": 560,
+        "y0": 273,
+        "x1": 574,
+        "y1": 403
+      },
+      "click": 3.48,
+      "t": 3.48,
+      "changed": true,
+      "end": 4.276
+    },
+    {
+      "step": 3,
+      "do": "wait",
+      "start": 5.337,
+      "text": "Careful. Read this before you start.",
+      "before": true,
+      "t": 5.337,
+      "box": {
+        "x": 793,
+        "y": 84,
+        "w": 488,
+        "h": 36
+      },
+      "match": {
+        "tag": "h2",
+        "text": "CAREFUL. READ THIS BEFORE YOU START.",
+        "selector": "#caution-title"
+      },
+      "changed": false,
+      "end": 5.656
+    },
+    {
+      "step": 4,
+      "do": "scroll",
+      "start": 6.066,
+      "text": "A few questions",
+      "t": 6.066,
+      "box": {
+        "x": 598,
+        "y": 273,
+        "w": 178,
+        "h": 32
+      },
+      "match": {
+        "tag": "h2",
+        "text": "A FEW QUESTIONS",
+        "selector": "section:nth-of-type(2) > div > h2"
+      },
+      "until": 6.577,
+      "end": 6.813
+    },
+    {
+      "step": 5,
+      "do": "click",
+      "start": 6.815,
+      "text": "Yes",
+      "nth": 1,
+      "cue": "#answer",
+      "box": {
+        "x": 543,
+        "y": 389,
+        "w": 68,
+        "h": 44
+      },
+      "match": {
+        "tag": "label",
+        "text": "Yes",
+        "selector": "li:nth-of-type(1) > fieldset > div > label:nth-of-type(1)"
+      },
+      "move": {
+        "t0": 6.822,
+        "t1": 7.466,
+        "x0": 574,
+        "y0": 403,
+        "x1": 543,
+        "y1": 389
+      },
+      "click": 7.7,
+      "t": 7.7,
+      "changed": true,
+      "end": 8.495
+    },
+    {
+      "step": 6,
+      "do": "scroll",
+      "start": 8.496,
+      "text": "Likely causes",
+      "cue": "likely",
+      "t": 8.496,
+      "box": {
+        "x": 581,
+        "y": 273,
+        "w": 144,
+        "h": 32
+      },
+      "match": {
+        "tag": "h2",
+        "text": "LIKELY CAUSES",
+        "selector": "section:nth-of-type(3) > div > h2"
+      },
+      "until": 9.396,
+      "end": 9.632
+    },
+    {
+      "step": 7,
+      "do": "zoom",
+      "start": 9.635,
+      "selector": "ol.divide-y > li",
+      "nth": 1,
+      "cue": "likely",
+      "box": {
+        "x": 787,
+        "y": 417,
+        "w": 555,
+        "h": 223
+      },
+      "match": {
+        "tag": "li",
+        "text": "Broken heating wire 90% The mechanical lever works and clicks down, but one s...",
+        "selector": "section:nth-of-type(3) > ol > li:nth-of-type(1)"
+      },
+      "t": 9.638,
+      "end": 10.942
+    },
+    {
+      "step": 8,
+      "do": "zoom",
+      "start": 10.943,
+      "cue": "#photo",
+      "t": 10.943,
+      "end": 12.253
+    },
+    {
+      "step": 9,
+      "do": "zoom",
+      "start": 12.256,
+      "selector": ".marker-in",
+      "cue": "#photo",
+      "scale": 1.6,
+      "box": {
+        "x": 247,
+        "y": 122,
+        "w": 161,
+        "h": 104
+      },
+      "match": {
+        "tag": "div",
+        "text": "Heating element wire",
+        "selector": "div.marker-in"
+      },
+      "t": 12.259,
+      "end": 13.56
+    }
+  ],
+  "blur": []
+}

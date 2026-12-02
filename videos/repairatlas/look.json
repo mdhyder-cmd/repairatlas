@@ -1,0 +1,22 @@
+{
+  "extends": "midnight",
+  "name": "repair-lab",
+  "dark": true,
+  "bg": "#08110b",
+  "ink": "#ece8d8",
+  "muted": "#b4baa9",
+  "surface": "#131c17",
+  "accent": "green",
+  "colors": {
+    "green": "#8cf762",
+    "yellow": "#f9b73f",
+    "orange": "#f9b73f",
+    "red": "#ff6b5e",
+    "gray": "#7f8a7d"
+  },
+  "fonts": {
+    "display": { "family": "Big Shoulders", "weight": 800 },
+    "body": { "family": "Atkinson Hyperlegible Next", "weight": 400 }
+  },
+  "background": "glow"
+}

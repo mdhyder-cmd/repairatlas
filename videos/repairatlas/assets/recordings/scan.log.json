@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "url": "https://repairatlas.vercel.app/",
+  "width": 1120,
+  "height": 546,
+  "locale": "en-US",
+  "duration": 13.6,
+  "start": 5.807,
+  "end": 13.641,
+  "cursor": {
+    "x": 560,
+    "y": 273
+  },
+  "script": "88c255515eb66516",
+  "changes": true,
+  "steps": [
+    {
+      "step": 1,
+      "do": "scroll",
+      "start": 4.104,
+      "text": "No broken device handy? Try a sample patient.",
+      "before": true,
+      "t": 4.104,
+      "box": {
+        "x": 787,
+        "y": 273,
+        "w": 555,
+        "h": 24
+      },
+      "match": {
+        "tag": "h3",
+        "text": "No broken device handy? Try a sample patient.",
+        "selector": "h3.font-bold"
+      },
+      "until": 5.172,
+      "end": 5.401
+    },
+    {
+      "step": 2,
+      "do": "click",
+      "start": 5.807,
+      "text": "Cold toaster",
+      "cue": "sample",
+      "box": {
+        "x": 574,
+        "y": 403,
+        "w": 130,
+        "h": 165
+      },
+      "match": {
+        "tag": "button",
+        "text": "Cold toaster",
+        "selector": "li:nth-of-type(1) > button"
+      },
+      "move": {
+        "t0": 5.817,
+        "t1": 6.463,
+        "x0": 560,
+        "y0": 273,
+        "x1": 574,
+        "y1": 403
+      },
+      "click": 6.699,
+      "t": 6.699,
+      "changed": true,
+      "end": 7.511
+    },
+    {
+      "step": 3,
+      "do": "zoom",
+      "start": 7.514,
+      "selector": "img[alt^=\"Your photo\"]",
+      "cue": "#click",
+      "box": {
+        "x": 243,
+        "y": 156,
+        "w": 373,
+        "h": 373
+      },
+      "match": {
+        "tag": "img",
+        "text": "Your photo of the broken device",
+        "selector": "img.max-w-full"
+      },
+      "t": 7.518,
+      "end": 8.828
+    },
+    {
+      "step": 4,
+      "do": "wait",
+      "start": 8.832,
+      "text": "Careful. Read this before you start.",
+      "t": 8.832,
+      "box": {
+        "x": 793,
+        "y": 84,
+        "w": 488,
+        "h": 36
+      },
+      "match": {
+        "tag": "h2",
+        "text": "CAREFUL. READ THIS BEFORE YOU START.",
+        "selector": "#caution-title"
+      },
+      "changed": false,
+      "end": 9.145
+    },
+    {
+      "step": 5,
+      "do": "zoom",
+      "start": 9.147,
+      "cue": "#danger",
+      "t": 9.147,
+      "end": 10.459
+    },
+    {
+      "step": 6,
+      "do": "scroll",
+      "start": 10.461,
+      "text": "Careful. Read this before you start.",
+      "cue": "#danger",
+      "t": 10.461,
+      "box": {
+        "x": 793,
+        "y": 273,
+        "w": 488,
+        "h": 36
+      },
+      "match": {
+        "tag": "h2",
+        "text": "CAREFUL. READ THIS BEFORE YOU START.",
+        "selector": "#caution-title"
+      },
+      "until": 11.087,
+      "end": 11.315
+    },
+    {
+      "step": 7,
+      "do": "zoom",
+      "start": 11.318,
+      "selector": "section[aria-labelledby=\"caution-title\"]",
+      "cue": "#danger",
+      "box": {
+        "x": 787,
+        "y": 305,
+        "w": 603,
+        "h": 148
+      },
+      "match": {
+        "tag": "section",
+        "text": "CAREFUL. READ THIS BEFORE YOU START. This runs on mains power. Unplug it and ...",
+        "selector": "section.bg-amber"
+      },
+      "t": 11.322,
+      "end": 12.623
+    },
+    {
+      "step": 8,
+      "do": "mark",
+      "start": 12.625,
+      "name": "unplug",
+      "cue": "#unplug",
+      "t": 12.625,
+      "end": 12.625
+    }
+  ],
+  "blur": []
+}
