@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The demo video project follows the video tool's own file format.
+    "videos/**",
   ]),
 ]);
 
