@@ -12,7 +12,8 @@ const browser = await chromium.launch({
 });
 
 async function shot(name, steps) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5, reducedMotion: "reduce" });
+  // 1440x960 at 1.5x gives 2160x1440: the 3:2 shape Devpost's gallery recommends.
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1.5, reducedMotion: "reduce" });
   await page.goto(BASE, { waitUntil: "networkidle" });
   await steps(page);
   await page.waitForTimeout(700);
